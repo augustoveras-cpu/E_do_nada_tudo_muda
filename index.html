@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E, do nada, tudo muda</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sol: #F5C842;
+    --lua: #D8D8F0;
+    --noite: #0a0a14;
+    --aurora: #1a1a2e;
+    --texto: #e8e4d8;
+    --suave: rgba(255,255,255,0.07);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--noite);
+    color: var(--texto);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    line-height: 1.9;
+    overflow-x: hidden;
+  }
+
+  /* ── ESTRELAS ── */
+  #stars {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+  .star {
+    position: absolute;
+    border-radius: 50%;
+    background: white;
+    animation: brilhar var(--d, 3s) ease-in-out infinite alternate;
+  }
+  @keyframes brilhar {
+    from { opacity: 0.2; transform: scale(1); }
+    to   { opacity: 0.9; transform: scale(1.4); }
+  }
+
+  /* ── CAPA ── */
+  #capa {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 24px;
+  }
+
+  .astros {
+    display: flex;
+    align-items: center;
+    gap: 48px;
+    margin-bottom: 48px;
+  }
+
+  .sol-icon {
+    width: 72px; height: 72px;
+    background: radial-gradient(circle, #fff9c4, var(--sol));
+    border-radius: 50%;
+    box-shadow: 0 0 40px 12px rgba(245,200,66,0.45),
+                0 0 80px 24px rgba(245,200,66,0.18);
+    animation: pulsaSol 4s ease-in-out infinite alternate;
+    flex-shrink: 0;
+  }
+  @keyframes pulsaSol {
+    from { box-shadow: 0 0 40px 12px rgba(245,200,66,0.45), 0 0 80px 24px rgba(245,200,66,0.18); }
+    to   { box-shadow: 0 0 60px 20px rgba(245,200,66,0.65), 0 0 120px 40px rgba(245,200,66,0.25); }
+  }
+
+  .separador-astro {
+    font-size: 22px;
+    color: rgba(255,255,255,0.25);
+    letter-spacing: 6px;
+  }
+
+  .lua-icon {
+    width: 66px; height: 66px;
+    border-radius: 50%;
+    background: var(--lua);
+    box-shadow: 0 0 32px 10px rgba(200,200,240,0.35),
+                0 0 70px 20px rgba(180,180,220,0.15);
+    position: relative;
+    overflow: hidden;
+    animation: pulsaLua 5s ease-in-out infinite alternate;
+    flex-shrink: 0;
+  }
+  .lua-icon::after {
+    content: '';
+    position: absolute;
+    top: 6px; right: -14px;
+    width: 60px; height: 60px;
+    border-radius: 50%;
+    background: var(--noite);
+  }
+  @keyframes pulsaLua {
+    from { box-shadow: 0 0 32px 10px rgba(200,200,240,0.35), 0 0 70px 20px rgba(180,180,220,0.15); }
+    to   { box-shadow: 0 0 48px 16px rgba(200,200,240,0.55), 0 0 100px 32px rgba(180,180,220,0.22); }
+  }
+
+  .titulo {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(1.8rem, 5vw, 3.2rem);
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    color: #fff;
+    line-height: 1.3;
+    margin-bottom: 16px;
+  }
+
+  .subtitulo {
+    font-style: italic;
+    font-size: clamp(1rem, 2.5vw, 1.3rem);
+    color: var(--lua);
+    opacity: 0.75;
+    margin-bottom: 10px;
+  }
+
+  .dedicatoria-capa {
+    font-style: italic;
+    font-size: 1rem;
+    color: rgba(255,255,255,0.45);
+    margin-bottom: 56px;
+  }
+
+  .scroll-hint {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: rgba(255,255,255,0.3);
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    animation: sobir 2s ease-in-out infinite;
+  }
+  .scroll-hint svg { width: 20px; opacity: 0.5; }
+  @keyframes sobir {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(6px); }
+  }
+
+  /* ── SEPARADOR ── */
+  .linha-celeste {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: 8px 0;
+    opacity: 0.35;
+  }
+  .linha-celeste::before,
+  .linha-celeste::after {
+    content: '';
+    flex: 1;
+    max-width: 220px;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--lua));
+  }
+  .linha-celeste::after {
+    background: linear-gradient(to left, transparent, var(--lua));
+  }
+  .linha-celeste span { font-size: 10px; color: var(--lua); }
+
+  /* ── CAPÍTULOS ── */
+  #livro {
+    position: relative;
+    z-index: 1;
+    max-width: 740px;
+    margin: 0 auto;
+    padding: 0 28px 80px;
+  }
+
+  .capitulo {
+    padding: 64px 0 48px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .capitulo.visivel {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .cap-numero {
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--sol);
+    opacity: 0.7;
+    margin-bottom: 10px;
+  }
+
+  .cap-titulo {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(1.2rem, 3vw, 1.7rem);
+    font-weight: 400;
+    color: #fff;
+    margin-bottom: 36px;
+    line-height: 1.35;
+  }
+
+  .cap-corpo p {
+    font-style: italic;
+    color: rgba(232, 228, 216, 0.85);
+    margin-bottom: 1.4em;
+    text-indent: 1.6em;
+  }
+  .cap-corpo p:first-child { text-indent: 0; }
+
+  .dialogo {
+    display: block;
+    padding-left: 24px;
+    border-left: 2px solid rgba(245,200,66,0.25);
+    margin: 0.4em 0 1.2em;
+    color: rgba(255,255,255,0.72);
+    font-style: italic;
+    text-indent: 0 !important;
+  }
+
+  /* ── MENSAGEM FINAL ── */
+  #mensagem-final {
+    position: relative;
+    z-index: 1;
+    max-width: 640px;
+    margin: 0 auto 100px;
+    padding: 56px 40px;
+    text-align: center;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 2px;
+    background: rgba(255,255,255,0.025);
+    backdrop-filter: blur(6px);
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.9s ease, transform 0.9s ease;
+  }
+  #mensagem-final.visivel {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .msg-titulo {
+    font-family: 'Cinzel', serif;
+    font-size: 1rem;
+    letter-spacing: 0.2em;
+    color: var(--lua);
+    margin-bottom: 32px;
+    opacity: 0.8;
+  }
+  .msg-corpo {
+    font-style: italic;
+    color: rgba(232,228,216,0.8);
+    margin-bottom: 1.3em;
+  }
+  .msg-assinatura {
+    margin-top: 40px;
+    font-size: 1.1rem;
+    color: rgba(255,255,255,0.55);
+  }
+  .msg-assinatura strong {
+    display: block;
+    font-size: 1.4rem;
+    color: var(--sol);
+    font-weight: 400;
+    margin-top: 6px;
+    letter-spacing: 0.05em;
+  }
+
+  /* ── RODAPÉ ── */
+  footer {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 32px 16px 48px;
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.2);
+    letter-spacing: 0.1em;
+  }
+  footer .amor {
+    font-style: italic;
+    font-size: 1rem;
+    color: rgba(255,255,255,0.35);
+    margin-top: 6px;
+  }
+
+  /* ── LUA E SOL DECORATIVOS ── */
+  .deco-lua {
+    display: flex;
+    justify-content: center;
+    margin: 48px 0 24px;
+    opacity: 0.5;
+    gap: 6px;
+    font-size: 22px;
+  }
+</style>
+</head>
+<body>
+
+<!-- ESTRELAS -->
+<canvas id="stars"></canvas>
+
+<!-- CAPA -->
+<section id="capa">
+  <div class="astros">
+    <div class="sol-icon"></div>
+    <div class="separador-astro">✦</div>
+    <div class="lua-icon"></div>
+  </div>
+  <h1 class="titulo">E, do nada,<br>tudo muda</h1>
+  <p class="subtitulo">Homenagem ao começo de uma história de amor</p>
+  <p class="dedicatoria-capa">E, se for a Luana lendo isso… à nossa história de amor.</p>
+  <div class="scroll-hint">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+    leia
+  </div>
+</section>
+
+<!-- LIVRO -->
+<div id="livro">
+
+  <div class="linha-celeste"><span>✦</span></div>
+
+  <!-- CAP 1 -->
+  <article class="capitulo">
+    <p class="cap-numero">Capítulo I</p>
+    <h2 class="cap-titulo">Sala fria, coração quente</h2>
+    <div class="cap-corpo">
+      <p>Em uma manhã chuvosa qualquer, eu seguia caminho até uma UBS em busca de informações sobre alguns exames marcados. O ambiente era frio, silencioso, quase vazio. Poucas pessoas, cadeiras desocupadas e aquele típico silêncio de dias cinzentos.</p>
+      <p>Enquanto aguardava a recepcionista, abri meu caderno de desenhos e comecei a rabiscar qualquer coisa apenas para passar o tempo. Os minutos passaram devagar. Levantei-me e caminhei novamente até a bancada da recepção quando, de repente, meu celular vibrou.</p>
+      <p>Para alguém de círculo social fechado, sem conversas ativas no Instagram e com apenas pai, mãe e irmã no WhatsApp, imaginei que fosse alguma notificação aleatória: promoção de loja, desconto perdido no carrinho ou qualquer coisa sem importância.</p>
+      <p>Mas não era.</p>
+      <p>Era uma mensagem.</p>
+      <p>Uma garota havia respondido um story meu.</p>
+      <span class="dialogo">— "kkkkk o que é isso?", dizia ela.</span>
+      <p>Era apenas um print engraçado de uma conversa desagradável que eu havia decidido postar. Eu já conhecia aquela garota de vista pelas fotos do Instagram. Sempre achei ela linda, delicada… diferente.</p>
+      <p>E, naquele instante, algo simples aconteceu: meu coração ficou quente.</p>
+      <p>Conversamos por alguns minutos, trocamos risadas, e ficou por isso mesmo. Mas, sinceramente… eu gostei de falar com ela. Mesmo que tivesse sido só por um instante.</p>
+    </div>
+  </article>
+
+  <div class="linha-celeste"><span>✦</span></div>
+
+  <!-- CAP 2 -->
+  <article class="capitulo">
+    <p class="cap-numero">Capítulo II</p>
+    <h2 class="cap-titulo">Infinito Particular</h2>
+    <div class="cap-corpo">
+      <p>Mais tarde naquele mesmo dia, eu estava deitado em uma rede na casa da minha tia, ouvindo música. A chuva já havia passado, e o céu começava a ganhar aquele silêncio bonito depois da tempestade.</p>
+      <p>Peguei o celular e abri o Instagram.</p>
+      <p>A mesma garota havia postado uma foto.</p>
+      <p>Era uma música da Marisa Monte. E ela… ela parecia combinar perfeitamente com aquela canção. Havia algo naquela foto que me prendeu completamente.</p>
+      <p>Fiquei pensando em alguma forma de puxar assunto. Tentei encontrar qualquer detalhe para comentar, mas tudo o que vinha à minha mente era uma única palavra: "Incrível."</p>
+      <p>Então comecei a prestar atenção na letra da música, procurando algo que pudesse usar como desculpa para mandar mensagem. Até que um verso me chamou atenção. Aquelas palavras me intrigaram.</p>
+      <p>E eu mandei:</p>
+      <span class="dialogo">— "Minha parte vai ser anotar tudo o que tu gosta pra nunca esquecer. Pode ser?"</span>
+      <p>Alguns minutos depois, ela respondeu:</p>
+      <span class="dialogo">— "Pode ser."</span>
+      <p>E mandou uma figurinha de um macaco. Eu ri sozinho.</p>
+      <p>Depois disso, começamos a conversar de verdade. E tudo parecia encaixar: idade, gostos, humor, pensamentos… Quanto mais ela falava, mais vontade eu tinha de conhecê-la.</p>
+      <p>Eu me perguntava: "Como alguém pode ser tão fascinante assim?"</p>
+      <p>E então vieram os dias, as noites e as madrugadas conversando sem perceber o tempo passar.</p>
+    </div>
+  </article>
+
+  <div class="linha-celeste"><span>✦</span></div>
+
+  <!-- CAP 3 -->
+  <article class="capitulo">
+    <p class="cap-numero">Capítulo III</p>
+    <h2 class="cap-titulo">Onde você estava?</h2>
+    <div class="cap-corpo">
+      <p>Depois de alguns dias, marcamos nosso primeiro encontro.</p>
+      <p>Eu estava nervoso. Ansioso. Com medo.</p>
+      <p>Fiz um pequeno presente à mão para ela: uma carta.</p>
+      <p>Quando cheguei para conhecê-la, precisei falar com sua mãe primeiro. Ela era séria, e eu estava tão nervoso que precisava desviar o olhar para a varanda para conseguir responder qualquer coisa direito. Mas ela permitiu nossa saída.</p>
+      <p>Levei Luana ao shopping. Passeamos, tiramos fotos e, no fim da noite, assistimos a um filme juntos.</p>
+      <p>Ela estava sentada ao meu lado, tão delicada, tão bonita… e eu mal conseguia acreditar que aquilo realmente estava acontecendo.</p>
+      <p>Em certo momento, parei de prestar atenção no filme. Apenas segurei a mão dela e comecei a pensar.</p>
+      <p>Pensava no quanto eu gostava da risada dela. No quanto adorava ouvir sobre o dia dela. Nas fofocas de celebridades que ela me contava com tanta empolgação. Nas partidas que jogávamos juntos. Nas pequenas coisas que eu descobria sobre ela a cada conversa.</p>
+      <p>Ela estava magnífica naquela noite. Vestia preto, tinha os cabelos longos e escuros, a pele clara… linda como a própria noite.</p>
+      <p>Enquanto caminhávamos olhando vitrines e roupas pelas lojas, eu não conseguia parar de pensar que finalmente estava ali com ela. Não como uma saída qualquer. Mas como alguém especial. Como… minha namorada.</p>
+      <p>Mesmo sem nunca ter feito um pedido oficial, nós já vivíamos um relacionamento.</p>
+    </div>
+  </article>
+
+  <div class="linha-celeste"><span>✦</span></div>
+
+  <!-- CAP 4 -->
+  <article class="capitulo">
+    <p class="cap-numero">Capítulo IV</p>
+    <h2 class="cap-titulo">Lua e Sol</h2>
+    <div class="cap-corpo">
+      <p>Algum tempo depois, ela me chamou para passar um domingo em sua casa. Era Dia das Mães, para ser mais exato.</p>
+      <p>E eu estava extremamente nervoso. Afinal, não conheceria apenas sua mãe… mas praticamente toda a família.</p>
+      <p>O começo do dia foi maravilhoso. Fomos até a loja da minha avó materna, reunimos a família e tomamos café da manhã juntos. Risadas, comida quentinha, brincadeiras… havia felicidade naquela manhã. E aquilo me acalmou.</p>
+      <p>Mais tarde, desci do Uber em frente à casa dela, ainda ansioso, sem saber se batia no portão ou se ligava para avisar que havia chegado. Acabei ligando. Ela atendeu.</p>
+      <p>E estava linda como sempre — mas agora usando roupas mais confortáveis, simples, e ainda assim carregando o mesmo charme de sempre.</p>
+      <p>Ela estava limpando as grades da churrasqueira para o almoço da família. Resolvi ajudá-la… embora, na prática, ela tenha me colocado para trabalhar. Ela me gravou limpando enquanto ria da situação, e acabamos rindo juntos.</p>
+      <p>Depois subi e conheci pessoas da família dela sobre quem eu já tinha ouvido tantas histórias. Todos eram simpáticos, acolhedores. Aquela tarde passou devagar da melhor maneira possível. Eu viveria aquele dia várias vezes sem reclamar.</p>
+      <p>Depois do almoço, lavei os pratos e os talheres para ajudar sua mãe. Mais tarde, brinquei de montar quebra-cabeça com ela, depois participei de um karaokê improvisado com alguns familiares.</p>
+      <p>Quando a tarde foi ficando mais calma, nós nos sentamos na escada e ficamos apenas apreciando a presença um do outro.</p>
+      <p>Ela apoiou a cabeça no meu ombro.</p>
+      <p>Então eu disse:</p>
+      <span class="dialogo">— "Eu te amo, minha lua."</span>
+      <p>E ela respondeu:</p>
+      <span class="dialogo">— "Eu também te amo, meu sol."</span>
+    </div>
+  </article>
+
+  <div class="linha-celeste"><span>✦</span></div>
+
+</div>
+
+<!-- MENSAGEM FINAL -->
+<section id="mensagem-final">
+  <p class="msg-titulo">✦ Mensagem para uma leitora especial ✦</p>
+
+  <p class="msg-corpo">Oi, Luana, meu amor.</p>
+  <p class="msg-corpo">Como presente do nosso aniversário, pensei em fazer algo diferente. Quis transformar o começo da nossa história em algo parecido com um livro — um livro que ainda terá muitos capítulos, memórias e relatos pela frente.</p>
+  <p class="msg-corpo">Queria contar o início de tudo de uma forma carinhosa, porque, sinceramente, nossa história merece ser lembrada assim.</p>
+  <p class="msg-corpo">Espero que tenha gostado.</p>
+
+  <div class="deco-lua">🌙 ✦ ☀️</div>
+
+  <p class="msg-corpo">E talvez alguns leitores estejam se perguntando por que o título nunca foi mencionado diretamente durante o texto. A resposta é simples: porque foi exatamente assim que aconteceu. Do nada, tudo mudou.</p>
+  <p class="msg-corpo">Eu postei aquele story sem pensar muito. E, por acaso, ela viu exatamente naquele momento. E, desde então, minha vida mudou junto.</p>
+  <p class="msg-corpo">Hoje ela é uma das pessoas mais especiais que existem para mim. E sim… eu realmente anoto quase tudo o que ela me fala. Porque, mesmo esquecendo às vezes, existem coisas sobre ela que eu nunca quero perder.</p>
+  <p class="msg-corpo">Aos leitores, meu abraço e obrigado por lerem até aqui.</p>
+  <p class="msg-corpo">E para a minha lua…</p>
+
+  <div class="msg-assinatura">
+    Com todo amor e carinho, do seu sol.
+    <strong>Eu te amo.</strong>
+  </div>
+</section>
+
+<footer>
+  <p>E, do nada, tudo muda &nbsp;·&nbsp; Fim</p>
+  <p class="amor">🌙 + ☀️ = ∞</p>
+</footer>
+
+<script>
+  // Estrelas
+  const canvas = document.getElementById('stars');
+  const ctx = canvas.getContext('2d');
+  let stars = [];
+
+  function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = document.body.scrollHeight;
+    drawStars();
+  }
+
+  function drawStars() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    stars = [];
+    const count = Math.floor((canvas.width * canvas.height) / 6000);
+    for (let i = 0; i < count; i++) {
+      const x = Math.random() * canvas.width;
+      const y = Math.random() * canvas.height;
+      const r = Math.random() * 1.4 + 0.3;
+      const alpha = Math.random() * 0.6 + 0.2;
+      ctx.beginPath();
+      ctx.arc(x, y, r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(255,255,255,${alpha})`;
+      ctx.fill();
+    }
+  }
+
+  window.addEventListener('resize', resize);
+  resize();
+
+  // Scroll reveal
+  const observador = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visivel');
+        observador.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.capitulo, #mensagem-final').forEach(el => {
+    observador.observe(el);
+  });
+</script>
+</body>
+</html>
